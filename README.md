@@ -1,78 +1,48 @@
-🔐 Projeto Cifra de César
+# 🔐 Cifra de César · Java Swing
 
-📚 Sobre o projeto
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Swing](https://img.shields.io/badge/Swing-interface_gr%C3%A1fica-5382A1?style=flat-square)
 
-Este projeto foi desenvolvido como atividade acadêmica com o objetivo de explorar conceitos de criptografia utilizando a clássica Cifra de César.
-A proposta consistia em analisar um programa Java responsável por criptografar mensagens sem informar a chave utilizada, exigindo a aplicação de lógica de programação para descobrir a chave correta e realizar a descriptografia da mensagem.
+Aplicação desktop que criptografa e descriptografa mensagens com a Cifra de César.
 
-Além da proposta original, aproveitei o projeto para implementar uma interface gráfica com Java Swing, tornando a aplicação mais intuitiva e interativa.
+Começou como uma atividade da faculdade: analisar um programa que cifrava mensagens **sem informar a chave** e usar lógica para descobrir a chave certa e decodificar o texto. Além do que a atividade pedia, fiz uma interface gráfica em Swing para deixar o uso mais simples.
 
-✨ Funcionalidades
+## Funcionalidades
 
-✅ Criptografia de mensagens
+- Criptografar e descriptografar mensagens
+- Escolher a chave de deslocamento
+- Converte o texto para maiúsculas e mantém espaços, números e pontuação como estão
+- Interface gráfica com Java Swing
 
-✅ Descriptografia de mensagens
+## Como funciona
 
-✅ Definição de chave de deslocamento
+Cada letra é deslocada um número fixo de posições no alfabeto. Com chave 3:
 
-✅ Interface gráfica com Java Swing
+```
+A → D   B → E   C → F   ...   X → A   Y → B   Z → C
 
-✅ Manipulação automática de caracteres
+VENI VIDI VICI  →  YHQL YLGL YLFL
+```
 
-🧠 Conceitos trabalhados
+Para descriptografar, o deslocamento é feito no sentido contrário. Como só existem 25 chaves possíveis, dá para descobrir a chave de uma mensagem testando todas e vendo qual produz um texto legível.
 
-Programação Orientada a Objetos (POO)
+## Como rodar
 
-Manipulação de Strings
+Requisito: **Java 8 ou superior**.
 
-Estruturas de repetição
-
-Lógica de programação
-
-Algoritmos de criptografia
-
-Desenvolvimento de interfaces gráficas com Swing
-
-🛠️ Tecnologias utilizadas
-
-Tecnologia	Descrição
-
-Java	Linguagem principal
-
-Swing	Interface gráfica
-
-Git/GitHub	Versionamento
-
-🔑 Como funciona a Cifra de César
-
-A cifra funciona deslocando cada letra do alfabeto por uma quantidade fixa de posições.
-
-Exemplo com chave = 3
-
-A → D
-B → E
-C → F
-
-Mensagem original:
-
-CASA
-
-Mensagem criptografada:
-
-FDVD
-
-🚀 Como executar o projeto
-
-# Clone o repositório
-
+```bash
 git clone https://github.com/thiagocb2504/projeto-cifra-cesar.git
+cd projeto-cifra-cesar
+javac -d out src/InterfaceCifraCesar.java
+java -cp out InterfaceCifraCesar
+```
 
-Abra o projeto em sua IDE Java preferida
+Ou abra a pasta na sua IDE e execute a classe `InterfaceCifraCesar`.
 
-Execute a classe principal do projeto
+## O que pratiquei
 
-Utilize a interface gráfica para criptografar e descriptografar mensagens
+Programação orientada a objetos · manipulação de strings · aritmética modular · eventos e layout no Swing
 
-👨‍💻 Autor
+---
 
-Thiago Brito
+Feito por [Thiago Brito](https://thiagobrito.is-a.dev) · [LinkedIn](https://www.linkedin.com/in/thiago-da-costa-brito/)
