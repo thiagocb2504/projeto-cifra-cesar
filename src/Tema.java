@@ -70,6 +70,11 @@ final class Tema {
     }
 
     private static String escolherFonte(String... candidatas) {
+        // No navegador (CheerpJ) só existem as fontes lógicas do Java, e listar as
+        // fontes instaladas é lento; usa direto a fonte lógica (a última da lista).
+        if (Boolean.getBoolean("cifra.web")) {
+            return candidatas[candidatas.length - 1];
+        }
         Set<String> instaladas;
         try {
             instaladas = new HashSet<String>(Arrays.asList(

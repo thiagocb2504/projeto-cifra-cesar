@@ -843,9 +843,18 @@ public class InterfaceCifraCesar extends JFrame {
         System.setProperty("awt.useSystemAAFontSettings", "on");
         System.setProperty("swing.aatext", "true");
 
+        // A versão web (CheerpJ) passa -Dcifra.web=true: a janela ocupa a página toda.
+        final boolean naWeb = Boolean.getBoolean("cifra.web");
+
         SwingUtilities.invokeLater(() -> {
             configurarAparencia();
-            new InterfaceCifraCesar().setVisible(true);
+            InterfaceCifraCesar janela = new InterfaceCifraCesar();
+            if (naWeb) {
+                janela.setUndecorated(true);
+                janela.setMinimumSize(new Dimension(320, 240));
+                janela.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            }
+            janela.setVisible(true);
         });
     }
 }

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cifra de César · Java Swing no navegador</title>
+  <meta name="description" content="Aplicação Java Swing que cifra, decifra e descobre a chave da Cifra de César, rodando direto no navegador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2322C55E'/%3E%3Ctext x='16' y='23' font-family='monospace' font-weight='700' font-size='20' text-anchor='middle' fill='%230F172A'%3EC%3C/text%3E%3C/svg%3E">
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+  <style>
+    :root {
+      --fundo: #0F172A;
+      --cartao: #1B2336;
+      --borda: #2C3850;
+      --texto: #F8FAFC;
+      --suave: #94A3B8;
+      --destaque: #22C55E;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: var(--fundo);
+      color: var(--texto);
+      font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--borda);
+      background: var(--cartao);
+    }
+    header p { margin: 0; color: var(--suave); }
+    header strong { color: var(--texto); }
+    nav { display: flex; gap: 16px; }
+    a { color: var(--destaque); text-decoration: none; font-weight: 600; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    #app { position: relative; flex: 1; min-height: 0; }
+    #carregando {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 10px;
+      text-align: center;
+      color: var(--suave);
+      pointer-events: none;
+    }
+    #carregando strong { color: var(--texto); font-size: 16px; }
+    .barra {
+      width: 220px;
+      height: 4px;
+      margin: 0 auto;
+      border-radius: 4px;
+      background: var(--borda);
+      overflow: hidden;
+    }
+    .barra::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 4px;
+      background: var(--destaque);
+      animation: vai 1.2s ease-in-out infinite;
+    }
+    @keyframes vai { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .barra::after { animation: none; width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p><strong>Cifra de César</strong> · o app Java Swing original, rodando no navegador via WebAssembly</p>
+    <nav>
+      <a href="https://github.com/thiagocb2504/projeto-cifra-cesar">Código no GitHub</a>
+      <a href="https://cheerpj.com/" rel="noopener">Built with CheerpJ</a>
+    </nav>
+  </header>
+
+  <main id="app" aria-label="Aplicação Cifra de César">
+    <div id="carregando" role="status">
+      <strong>Carregando a máquina virtual Java…</strong>
+      <span>Na primeira visita leva alguns segundos.</span>
+      <div class="barra" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    // /app/ é a raiz do servidor; no GitHub Pages o site fica em /<repositório>/,
+    // então montamos o caminho a partir da pasta desta página.
+    const pasta = location.pathname.replace(/[^/]*$/, "");
+    const jar = "/app" + pasta + "cifra-cesar.jar";
+
+    await cheerpjInit({
+      version: 17,
+      status: "none",
+      clipboardMode: "permission",
+      javaProperties: ["cifra.web=true"],
+    });
+    const app = document.getElementById("app");
+    const display = cheerpjCreateDisplay(-1, -1, app);
+
+    // Esconde o aviso quando a janela Java aparece de fato.
+    const aviso = document.getElementById("carregando");
+    new MutationObserver((_, obs) => {
+      if (display.querySelector("canvas")) {
+        aviso.remove();
+        obs.disconnect();
+      }
+    }).observe(display, { childList: true, subtree: true });
+
+    await cheerpjRunJar(jar);
+  </script>
+</body>
+</html>
